@@ -2,9 +2,9 @@
 
 The build workflow applies every patch in this directory after checking out recursive submodules.
 
-## Active build fix
+## Retired build fix
 
-`glooko-framework-short-version.patch` sets `MARKETING_VERSION = 1.0` on the GlookoService project configurations so generated `GlookoServiceKit` and `GlookoServiceKitUI` framework Info.plists include the required `CFBundleShortVersionString`. This carries the fix from upstream GlookoService PR #1 (`3020cda`) until that PR is merged and the workspace pins it. It addresses Apple upload error 90057; remove this patch only after the pinned GlookoService revision contains the fix and has been verified.
+`glooko-framework-short-version.patch` was removed after the fix landed in the official GlookoService repository and LoopWorkspace returned to that upstream. The merged workspace pins `Nutcasey/GlookoService` at `51d42fa`, whose history includes commit `3020cda`; that commit sets `MARKETING_VERSION = 1.0` in both framework configurations, so generated `GlookoServiceKit` and `GlookoServiceKitUI` Info.plists contain the required `CFBundleShortVersionString`.
 
 ## Retired customization
 
