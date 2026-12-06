@@ -44,7 +44,10 @@ platform :ios do
       api_key: api_key,
     )
 
-    current_build_number = previous_build_number + 1
+    configured_build_number = File.read("#{GITHUB_WORKSPACE}/VersionOverride.xcconfig", encoding: "UTF-8")
+      .match(/^\s*CURRENT_PROJECT_VERSION\s*=\s*(\d+)/)&.[](1)&.to_i || 0
+    current_build_number = [previous_build_number + 1, configured_build_number].max
+    UI.message("Using build number #{current_build_number} (TestFlight next: #{previous_build_number + 1}, workspace minimum: #{configured_build_number})")
 
     increment_build_number(
       xcodeproj: "#{GITHUB_WORKSPACE}/Loop/Loop.xcodeproj",
